@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="counter_title">输入统计</string>
+    <string name="counter_summary">自 %1$s 起统计</string>
+    <string name="counter_empty_summary">还没有统计数据，打字后自动开始记录</string>
+
+    <string name="counter_today_words">今日上屏</string>
+    <string name="counter_today_keys">今日按键</string>
+    <string name="counter_record_days">记录天数</string>
+    <string name="counter_total_words">累计上屏</string>
+    <string name="counter_total_keys">累计按键</string>
+    <string name="counter_minute_records">分钟级记录</string>
+    <string name="counter_avg_words">日均上屏</string>
+    <string name="counter_avg_keys">日均按键</string>
+    <string name="counter_single_day_max">单日最高</string>
+
+    <string name="counter_refresh">刷新</string>
+    <string name="counter_export">导出</string>
+    <string name="counter_clear">清空</string>
+
+    <string name="counter_mode_day">按天聚合</string>
+    <string name="counter_mode_minute">按分钟聚合</string>
+
+    <string name="counter_group_size">组距</string>
+    <string name="counter_unit_day">天</string>
+    <string name="counter_unit_minute">分钟</string>
+    <string name="counter_hide_below">隐藏 ≤</string>
+    <string name="counter_metric_words">上屏字数</string>
+    <string name="counter_metric_keys">按键次数</string>
+    <string name="counter_average_line">平均线</string>
+    <string name="counter_weekday_color">星期底色</string>
+
+    <string name="counter_peak_format">最高：%1$s 字（%2$s）／%3$s 键（%4$s）</string>
+    <string name="counter_hidden_format">按当前阈值隐藏了 %1$d 个数据点</string>
+    <string name="counter_hidden_none">共 %1$d 个数据点，全部显示</string>
+
+    <string name="counter_daily_detail">每日明细</string>
+    <string name="counter_col_date">日期</string>
+    <string name="counter_col_words">字数</string>
+    <string name="counter_col_keys">按键</string>
+
+    <string name="counter_clear_title">清空全部统计数据？</string>
+    <string name="counter_clear_message">累计、按天、分钟级数据与按键明细都会被删除，且无法恢复。</string>
+    <string name="counter_clear_done">统计数据已清空</string>
+
+    <string name="counter_export_done">已导出，请选择发送方式</string>
+    <string name="counter_export_failed">导出失败</string>
+    <string name="counter_share_chooser">分享统计数据</string>
+
+    <string name="counter_key_detail_title">%1$s 内按下的键</string>
+    <string name="counter_key_detail_empty">这段时间没有按键记录</string>
+
+    <string name="counter_split_off">拆分：关</string>
+    <string name="counter_split_on">拆分：开</string>
+    <string name="counter_legend_keyboard">键盘输入</string>
+    <string name="counter_legend_voice">语音输入</string>
+    <string name="counter_import">导入</string>
+    <string name="counter_import_title">导入输入统计？</string>
+    <string name="counter_import_message">将用备份中的数据（%1$d 天 / %2$d 条分钟记录）覆盖本机现有统计，且无法撤销。</string>
+    <string name="counter_import_done">统计已导入</string>
+    <string name="counter_import_failed">导入失败：%1$s</string>
+    <string name="counter_import_pick">选择统计备份（zip）</string>
+    <string name="counter_voice_words">语音字数</string>
+
+    <string name="counter_quick_open">打开输入统计</string>
+    <string name="counter_quick_hint">长按可打开完整统计页</string>
+
+    <string-array name="counter_weekdays">
+        <item>周日</item>
+        <item>周一</item>
+        <item>周二</item>
+        <item>周三</item>
+        <item>周四</item>
+        <item>周五</item>
+        <item>周六</item>
+    </string-array>
+</resources>

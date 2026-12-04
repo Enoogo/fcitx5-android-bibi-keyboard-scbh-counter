@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="counter_title">Input statistics</string>
+    <string name="counter_summary">Counting since %1$s</string>
+    <string name="counter_empty_summary">No data recorded yet</string>
+
+    <string name="counter_today_words">Words today</string>
+    <string name="counter_today_keys">Keys today</string>
+    <string name="counter_record_days">Days</string>
+    <string name="counter_total_words">Total words</string>
+    <string name="counter_total_keys">Total keys</string>
+    <string name="counter_minute_records">Minute records</string>
+    <string name="counter_avg_words">Avg words/day</string>
+    <string name="counter_avg_keys">Avg keys/day</string>
+    <string name="counter_single_day_max">Best day</string>
+
+    <string name="counter_refresh">Refresh</string>
+    <string name="counter_export">Export</string>
+    <string name="counter_clear">Clear</string>
+
+    <string name="counter_mode_day">By day</string>
+    <string name="counter_mode_minute">By minute</string>
+
+    <string name="counter_group_size">Group</string>
+    <string name="counter_unit_day">day(s)</string>
+    <string name="counter_unit_minute">min</string>
+    <string name="counter_hide_below">hide ≤</string>
+    <string name="counter_metric_words">words</string>
+    <string name="counter_metric_keys">keys</string>
+    <string name="counter_average_line">Average line</string>
+    <string name="counter_weekday_color">Weekday colors</string>
+
+    <string name="counter_peak_format">Peak: %1$s words (%2$s) / %3$s keys (%4$s)</string>
+    <string name="counter_hidden_format">%1$d points hidden by the current threshold</string>
+    <string name="counter_hidden_none">All %1$d points shown</string>
+
+    <string name="counter_daily_detail">Daily details</string>
+    <string name="counter_col_date">Date</string>
+    <string name="counter_col_words">Words</string>
+    <string name="counter_col_keys">Keys</string>
+
+    <string name="counter_clear_title">Clear all statistics?</string>
+    <string name="counter_clear_message">Total, daily, minute-level data and key logs will all be deleted. This cannot be undone.</string>
+    <string name="counter_clear_done">Statistics cleared</string>
+
+    <string name="counter_export_done">Exported, choose where to send it</string>
+    <string name="counter_export_failed">Export failed</string>
+    <string name="counter_share_chooser">Share statistics</string>
+
+    <string name="counter_key_detail_title">Keys pressed within %1$s</string>
+    <string name="counter_key_detail_empty">No key strokes recorded for this period</string>
+
+    <string name="counter_split_off">Split: off</string>
+    <string name="counter_split_on">Split: on</string>
+    <string name="counter_legend_keyboard">Keyboard</string>
+    <string name="counter_legend_voice">Voice</string>
+    <string name="counter_import">Import</string>
+    <string name="counter_import_title">Import input statistics?</string>
+    <string name="counter_import_message">This replaces all statistics on this device with the backup (%1$d days, %2$d minute records). It cannot be undone.</string>
+    <string name="counter_import_done">Statistics imported</string>
+    <string name="counter_import_failed">Import failed: %1$s</string>
+    <string name="counter_import_pick">Pick a statistics backup (zip)</string>
+    <string name="counter_voice_words">Voice words</string>
+
+    <string name="counter_quick_open">Open statistics</string>
+    <string name="counter_quick_hint">Long press for the full statistics page</string>
+
+    <string-array name="counter_weekdays">
+        <item>Sun</item>
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+        <item>Sat</item>
+    </string-array>
+</resources>

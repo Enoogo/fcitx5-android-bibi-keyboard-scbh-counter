@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 与 CounterChartView 中的键盘 / 语音折线颜色保持一致 -->
+    <color name="counter_keyboard_line">#16A34A</color>
+    <color name="counter_voice_line">#6B7280</color>
+</resources>
