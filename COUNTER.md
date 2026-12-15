@@ -94,14 +94,17 @@ app/src/main/java/org/fcitx/fcitx5/android/
 JDK 21 / Android SDK: platform-36, build-tools 36.1.0, ndk 28.0.13004108, cmake 3.31.6
 系统依赖：extra-cmake-modules, gettext, pkg-config
 
-# 原生依赖（本仓库未内置 submodule 内容，需自行放入下列目录）
+# 本版本必须应用 native/ 下的引擎补丁。以下命令下载并打补丁。
+bash fetch-native-deps.sh
+
+# 下载位置
 lib/fcitx5/src/main/cpp/fcitx5                    fcitx/fcitx5
 lib/fcitx5/src/main/cpp/prebuilt                  fcitx5-android/prebuilt
 lib/libime/src/main/cpp/libime                    fcitx/libime
 lib/fcitx5-chinese-addons/src/main/cpp/fcitx5-chinese-addons   fcitx/fcitx5-chinese-addons
 lib/fcitx5-lua/src/main/cpp/fcitx5-lua            fcitx/fcitx5-lua
 
-./gradlew :app:assembleDebug
+bash gradlew :app:assembleDebug
 # 产物：app/build/outputs/apk/debug/app-debug.apk
 ```
 

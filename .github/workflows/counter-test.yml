@@ -35,6 +35,12 @@ jobs:
         run: PROXY= bash fetch-native-deps.sh
       - name: Assemble test packages for x86_64
         run: bash gradlew :app:assembleDebug :app:assembleDebugAndroidTest -PbuildABI=x86_64 --stacktrace
+      - name: Keep test packages for troubleshooting
+        uses: actions/upload-artifact@v4
+        with:
+          name: counter-emulator-tests
+          path: app/build/outputs/apk/**/*.apk
+          retention-days: 1
       - name: Run on a clean Android 35 emulator
         run: |
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"

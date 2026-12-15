@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The debug build type contributes app_icon, app_icon_round and app_name
+     aliases to the separate instrumentation APK as well. -->
+<resources>
+    <string name="app_name_debug">SCBH Counter tests</string>
+    <item type="mipmap" name="ic_launcher_debug">@android:drawable/ic_menu_edit</item>
+    <item type="mipmap" name="ic_launcher_round_debug">@android:drawable/ic_menu_edit</item>
+</resources>

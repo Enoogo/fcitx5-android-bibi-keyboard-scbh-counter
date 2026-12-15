@@ -5,10 +5,19 @@
 [Enoogo/Rime-input-counter](https://github.com/Enoogo/Rime-input-counter) 等价的**输入统计**功能。
 
 - 包名：`org.fcitx.fcitx5.android.scbh.counter`
-- 版本：`1.0.1-counter` / `versionCode 1012`（arm64-v8a）
+- 版本：`1.0.2-counter` / `versionCode 1022`（arm64-v8a）
 - 应用名：小企鹅输入法 (SCBH 计数版)
 
-### 这个版本加了什么
+### 1.0.2 更新
+
+**选错词后直接删完，这次选择不会影响下次排序。** 例如输入 `ceshi`，误选「策士」，在原位置连续退格删完这两个字，不会给「策士」加频。分次选字拼出的新词也不会因此进入用户词库。已有记录会保留。
+
+- 内置拼音、双拼和码表引擎把最近一次选择暂存在当前输入框中。继续输入、切换输入框或结束输入时确认学习。只删掉一部分就继续输入也会确认。
+- 退格只收起联想候选时不算删除。输入统计仍按原来的上屏和按键口径记录。第三方输入法插件保留自己的学习规则。
+- 设置、引导、键盘、剪贴板、统计页和对话框采用 Material 3。支持动态取色和深浅模式，保留已保存的键盘主题和星期底色。
+- 图标使用 [Material Symbols Rounded](https://github.com/google/material-design-icons)，从 `@material-symbols/svg-400` 0.51.0 转换为 Android 矢量资源。参见 [Apache 2.0 许可](licenses/Material-Symbols-LICENSE.txt)。
+
+### 输入统计功能
 
 1. **上屏字数 / 按键次数统计**，累积、按天、按分钟三级都有，数据落在 `databases/input_counter.db`；
 2. **统计页**：卡片（今日 / 累计 / 日均 / 记录天数 / 单日最高 / 分钟级记录）、
@@ -30,12 +39,12 @@
 
 | 文件 | 说明 |
 |---|---|
-| `fcitx5-android-bibi-keyboard-scbh-counter-1.0.1-counter-arm64-v8a.apk` | 可直接安装（约 45 MB，arm64-v8a，release 签名） |
-| 源码目录 | 完整工程；第三方原生依赖用 `./fetch-native-deps.sh` 一键拉取 |
+| `fcitx5-android-bibi-keyboard-scbh-counter-1.0.2-arm64-v8a.apk` | 可直接安装（约 45 MB，arm64-v8a，release 签名） |
+| 源码目录 | 完整工程；第三方原生依赖用 `bash fetch-native-deps.sh` 一键拉取并应用学习补丁 |
 
 ```bash
-./fetch-native-deps.sh      # 拉取 fcitx5 / libime / prebuilt / kenlm …
-./gradlew :app:assembleRelease -PsignKeyFile=your.jks -PsignKeyPwd=*** -PsignKeyAlias=***
+bash fetch-native-deps.sh   # 下载固定版本并应用 native/ 下的两个补丁
+bash gradlew :app:assembleRelease  # 使用本地环境变量配置签名，未配置时输出未签名 APK
 ```
 
 ---
