@@ -5,7 +5,7 @@
 package org.fcitx.fcitx5.android.ui.main.settings.behavior
 
 import android.content.SharedPreferences
-import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.preference.Preference
 import androidx.preference.PreferenceManager
 import androidx.preference.PreferenceScreen
@@ -74,7 +74,7 @@ class ClipboardSettingsFragment : ManagedPreferenceFragment(AppPrefs.getInstance
 
     private fun showToggleNotice() {
         val enabled = preferences().getBoolean(ASRKB_CLIPBOARD_SYNC_ENABLED_KEY, false)
-        AlertDialog.Builder(requireContext())
+        MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.asrkb_clipboard_sync_enabled)
             .setMessage(
                 if (enabled) R.string.asrkb_clipboard_sync_enabled_summary

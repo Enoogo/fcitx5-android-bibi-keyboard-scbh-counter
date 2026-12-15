@@ -69,11 +69,11 @@ class KeyPreferenceUi(override val ctx: Context) : Ui {
 
         fun applyStyles() = root.apply {
             backgroundTintList = ctx.styledColorSL(
-                if (checked) android.R.attr.colorAccent else android.R.attr.colorBackgroundFloating
+                if (checked) com.google.android.material.R.attr.colorPrimaryContainer else com.google.android.material.R.attr.colorSurfaceContainer
             )
             setTextColor(
                 ctx.styledColor(
-                    if (checked) android.R.attr.colorForegroundInverse else android.R.attr.colorForeground
+                    if (checked) com.google.android.material.R.attr.colorOnPrimaryContainer else com.google.android.material.R.attr.colorOnSurface
                 )
             )
         }

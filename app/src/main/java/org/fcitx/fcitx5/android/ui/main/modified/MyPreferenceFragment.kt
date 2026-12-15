@@ -10,6 +10,16 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 
 abstract class MyPreferenceFragment : PreferenceFragmentCompat() {
+    override fun onViewCreated(view: android.view.View, savedInstanceState: android.os.Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        setDivider(null)
+        val inset = (8 * resources.displayMetrics.density).toInt()
+        listView.apply {
+            clipToPadding = false
+            setPadding(inset, inset, inset, paddingBottom)
+        }
+    }
+
     @Suppress("DEPRECATION")
     override fun onDisplayPreferenceDialog(preference: Preference) {
         if (parentFragmentManager.findFragmentByTag(javaClass.name) != null) return

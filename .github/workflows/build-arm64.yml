@@ -21,6 +21,8 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v5
+        with:
+          cache-read-only: false
       - name: Install build dependencies
         run: |
           sudo apt-get update -qq
@@ -31,7 +33,13 @@ jobs:
       - name: Fetch pinned sources
         run: PROXY= bash fetch-native-deps.sh
       - name: Assemble unsigned APK
-        run: bash gradlew :app:assembleRelease --stacktrace
+        run: |
+          bash gradlew :app:assembleRelease --stacktrace 2>&1 | tee /tmp/build.log || {
+            grep -q 'status code 429' /tmp/build.log || exit 1
+            sleep 30
+            bash gradlew :app:assembleRelease --stacktrace
+          }
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: counter-arm64

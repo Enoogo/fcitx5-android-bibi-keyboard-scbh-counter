@@ -4,8 +4,8 @@
     <style name="CounterCard" parent="">
         <item name="android:layout_height">wrap_content</item>
         <item name="android:orientation">vertical</item>
-        <item name="android:padding">8dp</item>
-        <item name="android:layout_margin">3dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:layout_margin">4dp</item>
         <item name="android:background">@drawable/bg_counter_card</item>
     </style>
 
@@ -14,13 +14,13 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textSize">18sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
     </style>
 
     <style name="CounterCardLabel" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:textSize">11sp</item>
-        <item name="android:textColor">?android:attr/textColorSecondary</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 </resources>

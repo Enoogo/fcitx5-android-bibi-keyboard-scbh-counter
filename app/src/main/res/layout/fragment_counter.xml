@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/counter_scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -19,8 +20,8 @@
             android:layout_height="wrap_content"
             android:paddingHorizontal="4dp"
             android:paddingBottom="8dp"
-            android:textAppearance="?android:attr/textAppearanceSmall"
-            android:textColor="?android:attr/textColorSecondary" />
+            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant" />
 
         <!-- 卡片区 -->
         <LinearLayout
@@ -189,33 +190,61 @@
             android:orientation="horizontal"
             android:paddingTop="4dp">
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_refresh"
-                style="?android:attr/buttonBarButtonStyle"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:minWidth="0dp"
+                app:icon="@drawable/ms_refresh"
+                app:iconSize="18dp"
+                app:iconPadding="4dp"
+                app:iconGravity="textStart"
+                style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/counter_refresh" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_export"
-                style="?android:attr/buttonBarButtonStyle"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:minWidth="0dp"
+                app:icon="@drawable/ms_upload"
+                app:iconSize="18dp"
+                app:iconPadding="4dp"
+                app:iconGravity="textStart"
+                style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/counter_export" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_import"
-                style="?android:attr/buttonBarButtonStyle"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:minWidth="0dp"
+                app:icon="@drawable/ms_download"
+                app:iconSize="18dp"
+                app:iconPadding="4dp"
+                app:iconGravity="textStart"
+                style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/counter_import" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_clear"
-                style="?android:attr/buttonBarButtonStyle"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:minWidth="0dp"
+                app:icon="@drawable/ic_baseline_delete_24"
+                app:iconSize="18dp"
+                app:iconPadding="4dp"
+                app:iconGravity="textStart"
+                style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -230,7 +259,7 @@
             android:orientation="horizontal"
             android:paddingTop="4dp">
 
-            <RadioButton
+            <com.google.android.material.radiobutton.MaterialRadioButton
                 android:id="@+id/rb_mode_day"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -238,7 +267,7 @@
                 android:checked="true"
                 android:text="@string/counter_mode_day" />
 
-            <RadioButton
+            <com.google.android.material.radiobutton.MaterialRadioButton
                 android:id="@+id/rb_mode_minute"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -257,9 +286,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/counter_group_size"
-                android:textAppearance="?android:attr/textAppearanceSmall" />
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
 
-            <EditText
+            <androidx.appcompat.widget.AppCompatEditText
+                android:minHeight="48dp"
+                android:backgroundTint="?attr/colorPrimary"
                 android:id="@+id/et_group"
                 android:layout_width="56dp"
                 android:layout_height="wrap_content"
@@ -279,7 +310,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/counter_unit_day"
-                android:textAppearance="?android:attr/textAppearanceSmall" />
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
 
             <View
                 android:layout_width="12dp"
@@ -289,9 +320,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/counter_hide_below"
-                android:textAppearance="?android:attr/textAppearanceSmall" />
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
 
-            <EditText
+            <androidx.appcompat.widget.AppCompatEditText
+                android:minHeight="48dp"
+                android:backgroundTint="?attr/colorPrimary"
                 android:id="@+id/et_threshold"
                 android:layout_width="48dp"
                 android:layout_height="wrap_content"
@@ -306,9 +339,9 @@
                 android:text="0"
                 android:textSize="14sp" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_metric"
-                style="?android:attr/buttonBarButtonStyle"
+                style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:minWidth="0dp"
@@ -323,7 +356,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <CheckBox
+            <com.google.android.material.checkbox.MaterialCheckBox
                 android:id="@+id/cb_average"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -332,7 +365,7 @@
                 android:text="@string/counter_average_line"
                 android:textSize="13sp" />
 
-            <CheckBox
+            <com.google.android.material.checkbox.MaterialCheckBox
                 android:id="@+id/cb_weekday"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -347,9 +380,9 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_split"
-                style="?android:attr/buttonBarButtonStyle"
+                style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:minWidth="0dp"
@@ -377,7 +410,7 @@
                     android:paddingStart="4dp"
                     android:paddingEnd="10dp"
                     android:text="@string/counter_legend_keyboard"
-                    android:textAppearance="?android:attr/textAppearanceSmall" />
+                    android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
 
                 <View
                     android:layout_width="14dp"
@@ -389,7 +422,7 @@
                     android:layout_height="wrap_content"
                     android:paddingStart="4dp"
                     android:text="@string/counter_legend_voice"
-                    android:textAppearance="?android:attr/textAppearanceSmall" />
+                    android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
             </LinearLayout>
         </LinearLayout>
 
@@ -399,14 +432,14 @@
             android:layout_height="wrap_content"
             android:paddingHorizontal="4dp"
             android:paddingBottom="2dp"
-            android:textAppearance="?android:attr/textAppearanceSmall"
-            android:textColor="?android:attr/textColorSecondary" />
+            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant" />
 
         <org.fcitx.fcitx5.android.ui.main.counter.CounterChartView
             android:id="@+id/chart"
             android:layout_width="match_parent"
             android:layout_height="240dp"
-            android:background="?android:attr/colorBackground" />
+            android:background="?attr/colorSurfaceContainerLow" />
 
         <TextView
             android:id="@+id/tv_hidden"
@@ -414,8 +447,8 @@
             android:layout_height="wrap_content"
             android:paddingHorizontal="4dp"
             android:paddingTop="2dp"
-            android:textAppearance="?android:attr/textAppearanceSmall"
-            android:textColor="?android:attr/textColorSecondary" />
+            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant" />
 
         <!-- 每日明细 -->
         <TextView
@@ -438,8 +471,8 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="2"
                 android:text="@string/counter_col_date"
-                android:textAppearance="?android:attr/textAppearanceSmall"
-                android:textColor="?android:attr/textColorSecondary" />
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant" />
 
             <TextView
                 android:layout_width="0dp"
@@ -447,8 +480,8 @@
                 android:layout_weight="1"
                 android:gravity="end"
                 android:text="@string/counter_col_words"
-                android:textAppearance="?android:attr/textAppearanceSmall"
-                android:textColor="?android:attr/textColorSecondary" />
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant" />
 
             <TextView
                 android:layout_width="0dp"
@@ -456,8 +489,8 @@
                 android:layout_weight="1"
                 android:gravity="end"
                 android:text="@string/counter_col_keys"
-                android:textAppearance="?android:attr/textAppearanceSmall"
-                android:textColor="?android:attr/textColorSecondary" />
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
 
         <LinearLayout

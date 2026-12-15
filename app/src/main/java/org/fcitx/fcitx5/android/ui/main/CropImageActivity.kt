@@ -20,8 +20,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.graphics.drawable.DrawerArrowDrawable
-import androidx.appcompat.widget.Toolbar
+import com.google.android.material.appbar.MaterialToolbar
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -118,7 +117,7 @@ class CropImageActivity : AppCompatActivity() {
     private lateinit var cropOption: CropOption
 
     private lateinit var root: ConstraintLayout
-    private lateinit var toolbar: Toolbar
+    private lateinit var toolbar: MaterialToolbar
     private lateinit var cropView: CropImageView
 
     private lateinit var sourceImageUri: Uri
@@ -150,10 +149,11 @@ class CropImageActivity : AppCompatActivity() {
     }
 
     private fun setupRootView() {
-        toolbar = view(::Toolbar) {
-            backgroundColor = styledColor(android.R.attr.colorPrimary)
-            elevation = dp(4f)
-            navigationIcon = DrawerArrowDrawable(context).apply { progress = 1f }
+        toolbar = view(::MaterialToolbar) {
+            backgroundColor = styledColor(com.google.android.material.R.attr.colorSurface)
+            elevation = 0f
+            setNavigationIconTint(styledColor(com.google.android.material.R.attr.colorOnSurface))
+            setNavigationIcon(R.drawable.ic_baseline_arrow_back_24)
             setupToolbarMenu(menu)
         }
         cropView = CropImageView(this)

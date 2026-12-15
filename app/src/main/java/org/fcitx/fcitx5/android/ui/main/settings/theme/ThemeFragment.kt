@@ -61,7 +61,7 @@ class ThemeFragment : Fragment() {
             scaleX = 0.5f
             scaleY = 0.5f
             outlineProvider = ViewOutlineProvider.BOUNDS
-            elevation = dp(4f)
+            elevation = 0f
         }
 
         tabLayout = TabLayout(this)
@@ -95,8 +95,8 @@ class ThemeFragment : Fragment() {
                 centerHorizontally()
                 bottomOfParent()
             })
-            backgroundColor = styledColor(android.R.attr.colorPrimary)
-            elevation = dp(4f)
+            backgroundColor = styledColor(com.google.android.material.R.attr.colorSurface)
+            elevation = 0f
         }
 
         constraintLayout {

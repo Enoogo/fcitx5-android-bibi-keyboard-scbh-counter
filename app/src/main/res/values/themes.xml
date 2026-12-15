@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="Theme.FcitxAppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="Theme.FcitxAppTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">?attr/colorSurface</item>
+        <item name="android:colorAccent">?attr/colorPrimary</item>
+        <item name="android:alertDialogIcon">@drawable/ms_warning</item>
+        <item name="homeAsUpIndicator">@drawable/ic_baseline_arrow_back_24</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
         <item name="colorLogFatal">@color/red_A700</item>
         <item name="colorLogError">@color/red_400</item>
         <item name="colorLogWarning">@color/yellow_800</item>
@@ -9,10 +14,10 @@
         <item name="colorLogDebug">@color/grey_700</item>
         <item name="colorLogVerbose">@color/grey_700</item>
     </style>
-
-    <style name="Theme.InputViewTheme" parent="@android:style/Theme.DeviceDefault.Settings" />
-
-    <style name="Theme.DialogTheme" parent="@android:style/Theme.DeviceDefault.Light.Dialog" />
-
-    <style name="InputViewSnackbarTheme" parent="Theme.MaterialComponents.Light.NoActionBar" />
+    <style name="Theme.InputViewTheme" parent="Theme.FcitxAppTheme" />
+    <style name="InputViewSnackbarTheme" parent="Theme.FcitxAppTheme" />
+    <style name="Theme.DialogTheme" parent="Theme.Material3.DayNight.Dialog">
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
 </resources>

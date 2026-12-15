@@ -21,7 +21,7 @@ class ManagedThemePreference(
     }
 
     override fun getValue(): Theme =
-        sharedPreferences.getString(key, null)?.let { name ->
+        sharedPreferences.getString(key, defaultValue.name)?.let { name ->
             ThemeManager.getAllThemes().find { it.name == name }
         } ?: defaultValue
 

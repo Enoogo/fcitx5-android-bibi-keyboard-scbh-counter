@@ -4,7 +4,8 @@
  */
 package org.fcitx.fcitx5.android.input.dialog
 
-import android.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import androidx.appcompat.app.AlertDialog
 import android.content.Context
 import android.view.ViewGroup
 import androidx.lifecycle.lifecycleScope
@@ -32,7 +33,7 @@ object InputMethodPickerDialog {
         val enabledIndex = entries.indexOfFirst { it.uniqueName == enabledIM }
         val dividerIndex = entries.indexOfFirst { it.ime }
         lateinit var dialog: AlertDialog
-        dialog = AlertDialog.Builder(context)
+        dialog = MaterialAlertDialogBuilder(context)
             .setTitle(R.string.choose_input_method)
             .setView(context.recyclerView {
                 layoutParams = ViewGroup.LayoutParams(matchParent, wrapContent)

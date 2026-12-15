@@ -16,7 +16,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -436,7 +436,7 @@ class CounterFragment : Fragment(R.layout.fragment_counter) {
                 }
                 sb.toString()
             }
-            AlertDialog.Builder(requireContext())
+            MaterialAlertDialogBuilder(requireContext())
                 .setTitle(getString(R.string.counter_key_detail_title, title))
                 .setMessage(text)
                 .setPositiveButton(android.R.string.ok, null)
@@ -447,7 +447,7 @@ class CounterFragment : Fragment(R.layout.fragment_counter) {
     /* ===================== 清空 / 导出 ===================== */
 
     private fun confirmClear() {
-        AlertDialog.Builder(requireContext())
+        MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.counter_clear_title)
             .setMessage(R.string.counter_clear_message)
             .setNegativeButton(android.R.string.cancel, null)
@@ -481,7 +481,7 @@ class CounterFragment : Fragment(R.layout.fragment_counter) {
                 ).show()
             }
             val backup = parsed.getOrNull() ?: return@launch
-            AlertDialog.Builder(ctx)
+            MaterialAlertDialogBuilder(ctx)
                 .setTitle(R.string.counter_import_title)
                 .setMessage(
                     getString(

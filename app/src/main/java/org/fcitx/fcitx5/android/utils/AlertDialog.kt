@@ -5,7 +5,7 @@
 
 package org.fcitx.fcitx5.android.utils
 
-import android.app.AlertDialog
+import androidx.appcompat.app.AlertDialog
 import android.widget.Button
 
 val AlertDialog.positiveButton: Button

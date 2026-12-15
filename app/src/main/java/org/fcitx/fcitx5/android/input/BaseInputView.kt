@@ -73,7 +73,9 @@ abstract class BaseInputView(
 
     private var candidateActionMenu: PopupMenu? = null
 
-    val themedContext = context.withTheme(R.style.Theme_InputViewTheme)
+    val themedContext = com.google.android.material.color.DynamicColors.wrapContextIfAvailable(
+        context.withTheme(R.style.Theme_InputViewTheme)
+    )
 
     fun showCandidateActionMenu(idx: Int, text: String, view: View) {
         candidateActionMenu?.dismiss()
