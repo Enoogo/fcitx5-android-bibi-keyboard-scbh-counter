@@ -125,7 +125,7 @@
      bool learnWord(const std::vector<SelectedCode> &selection) {
          if (selection.size() == 1) {
              const auto &select = selection[0];
-@@ -739,21 +741,35 @@
+@@ -739,21 +741,43 @@
  
  void TableContext::learn() {
      FCITX_D();
@@ -137,9 +137,17 @@
 +    FCITX_D();
 +    if (d->selected_.empty() || !d->dict_.tableOptions().learning()) return {};
 +    auto first = lastOnly ? d->selected_.end() - 1 : d->selected_.begin();
-+    return [d, segments = decltype(d->selected_)(first, d->selected_.end())] {
-+        d->learnSelection(segments);
-+    };
++    // WordNode is move-only. Own the copied data across clear() without
++    // retaining pointers to candidate nodes or altering the active selection.
++    auto segments = std::make_shared<decltype(d->selected_)>();
++    for (; first != d->selected_.end(); ++first) {
++        auto &copy = segments->emplace_back();
++        for (const auto &item : *first) {
++            copy.emplace_back(item.offset_, WordNode(item.word_.word(), item.word_.idx()),
++                              item.code_, item.flag_, item.commit_);
++        }
++    }
++    return [d, segments] { d->learnSelection(*segments); };
 +}
 +
 +void TableContextPrivate::learnSelection(
@@ -166,7 +174,7 @@
          if (s.empty()) {
              continue;
          }
-@@ -770,7 +786,7 @@
+@@ -770,7 +794,7 @@
              for (auto &item : s) {
                  word += item.word_.word();
              }
@@ -175,7 +183,7 @@
                  return;
              }
          }
-@@ -779,7 +795,7 @@
+@@ -779,7 +803,7 @@
          }
      }
      if (!newSentence.empty()) {
