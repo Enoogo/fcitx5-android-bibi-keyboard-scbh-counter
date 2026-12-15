@@ -1,6 +1,10 @@
 pluginManagement {
     includeBuild("build-logic")
     repositories {
+        // Shared GitHub runners frequently hit Maven Central's IP rate limit.
+        if (System.getenv("GITHUB_ACTIONS") == "true") {
+            maven("https://maven-central.storage-download.googleapis.com/maven2/")
+        }
         gradlePluginPortal()
         google()
         mavenCentral()
@@ -11,6 +15,10 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        // Shared GitHub runners frequently hit Maven Central's IP rate limit.
+        if (System.getenv("GITHUB_ACTIONS") == "true") {
+            maven("https://maven-central.storage-download.googleapis.com/maven2/")
+        }
         google()
         mavenCentral()
     }

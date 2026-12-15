@@ -34,7 +34,7 @@ jobs:
       - name: Fetch pinned sources
         run: PROXY= bash fetch-native-deps.sh
       - name: Assemble test packages for x86_64
-        run: bash gradlew :app:assembleDebug :app:assembleDebugAndroidTest -PbuildABI=x86_64
+        run: bash gradlew :app:assembleDebug :app:assembleDebugAndroidTest -PbuildABI=x86_64 --stacktrace
       - name: Run on a clean Android 35 emulator
         run: |
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"

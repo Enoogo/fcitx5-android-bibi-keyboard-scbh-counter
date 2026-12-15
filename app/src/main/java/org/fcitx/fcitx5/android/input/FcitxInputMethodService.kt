@@ -730,6 +730,8 @@ class FcitxInputMethodService : LifecycleInputMethodService() {
     @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
     override fun onViewClicked(focusChanged: Boolean) {
         super.onViewClicked(focusChanged)
+        // A tap may move the cursor away from the word just committed.
+        postFcitxJob { editorChange() }
         inputDeviceMgr.evaluateOnViewClicked(this)
     }
 

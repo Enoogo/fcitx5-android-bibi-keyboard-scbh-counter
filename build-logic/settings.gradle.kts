@@ -1,6 +1,20 @@
+pluginManagement {
+    repositories {
+        // Shared GitHub runners frequently hit Maven Central's IP rate limit.
+        if (System.getenv("GITHUB_ACTIONS") == "true") {
+            maven("https://maven-central.storage-download.googleapis.com/maven2/")
+        }
+        gradlePluginPortal()
+    }
+}
+
 dependencyResolutionManagement {
     @Suppress("UnstableApiUsage")
     repositories {
+        // Shared GitHub runners frequently hit Maven Central's IP rate limit.
+        if (System.getenv("GITHUB_ACTIONS") == "true") {
+            maven("https://maven-central.storage-download.googleapis.com/maven2/")
+        }
         google()
         mavenCentral()
         gradlePluginPortal()

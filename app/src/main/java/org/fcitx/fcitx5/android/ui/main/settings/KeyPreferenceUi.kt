@@ -32,7 +32,7 @@ import splitties.views.dsl.constraintlayout.startOfParent
 import splitties.views.dsl.constraintlayout.topOfParent
 import splitties.views.dsl.core.Ui
 import splitties.views.dsl.core.add
-import splitties.views.dsl.core.button
+import com.google.android.material.button.MaterialButton
 import splitties.views.dsl.core.editText
 import splitties.views.dsl.core.imageButton
 import splitties.views.dsl.core.textView
@@ -49,7 +49,7 @@ class KeyPreferenceUi(override val ctx: Context) : Ui {
     private inner class ModifierButton(label: String, val modifier: KeyState) : Ui {
         override val ctx = this@KeyPreferenceUi.ctx
 
-        override val root = button {
+        override val root = MaterialButton(ctx).apply {
             text = label
             isAllCaps = false
             // those 2 are both necessary, don't ask me why ´_>`

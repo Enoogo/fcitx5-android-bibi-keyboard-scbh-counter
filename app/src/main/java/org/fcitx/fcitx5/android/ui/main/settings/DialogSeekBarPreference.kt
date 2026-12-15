@@ -10,14 +10,13 @@ import android.util.AttributeSet
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.preference.DialogPreference
 import org.fcitx.fcitx5.android.R
-import org.fcitx.fcitx5.android.utils.setOnChangeListener
+import com.google.android.material.slider.Slider
 import splitties.dimensions.dp
 import splitties.resources.resolveThemeAttribute
 import splitties.views.dsl.core.add
 import splitties.views.dsl.core.horizontalMargin
 import splitties.views.dsl.core.lParams
 import splitties.views.dsl.core.matchParent
-import splitties.views.dsl.core.seekBar
 import splitties.views.dsl.core.textView
 import splitties.views.dsl.core.verticalLayout
 import splitties.views.dsl.core.verticalMargin
@@ -97,11 +96,15 @@ class DialogSeekBarPreference @JvmOverloads constructor(
             text = textForValue(value)
             textAppearance = context.resolveThemeAttribute(android.R.attr.textAppearanceListItem)
         }
-        val seekBar = context.seekBar {
-            max = progressForValue(this@DialogSeekBarPreference.max)
-            progress = progressForValue(value)
-            setOnChangeListener {
-                textView.text = textForValue(valueForProgress(it))
+        val seekBar = Slider(context).apply {
+            val steps = progressForValue(this@DialogSeekBarPreference.max)
+            valueTo = steps.coerceAtLeast(1).toFloat()
+            isEnabled = steps > 0
+            stepSize = 1f
+            labelBehavior = com.google.android.material.slider.LabelFormatter.LABEL_GONE
+            value = progressForValue(this@DialogSeekBarPreference.value).toFloat().coerceIn(0f, valueTo)
+            addOnChangeListener { _, position, _ ->
+                textView.text = textForValue(valueForProgress(position.toInt()))
             }
         }
         val dialogContent = context.verticalLayout {
@@ -126,7 +129,7 @@ class DialogSeekBarPreference @JvmOverloads constructor(
             .setTitle(this@DialogSeekBarPreference.dialogTitle)
             .setView(dialogContent)
             .setPositiveButton(android.R.string.ok) { _, _ ->
-                val value = valueForProgress(seekBar.progress)
+                val value = valueForProgress(seekBar.value.toInt())
                 setValue(value)
             }
             .setNeutralButton(R.string.default_) { _, _ ->

@@ -20,7 +20,7 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.webkit.MimeTypeMap
-import android.widget.SeekBar
+import com.google.android.material.slider.Slider
 import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.ActivityResultLauncher
@@ -69,7 +69,6 @@ import splitties.views.dsl.constraintlayout.topOfParent
 import splitties.views.dsl.constraintlayout.topToTopOf
 import splitties.views.dsl.core.add
 import splitties.views.dsl.core.matchParent
-import splitties.views.dsl.core.seekBar
 import splitties.views.dsl.core.textView
 import splitties.views.dsl.core.view
 import splitties.views.dsl.core.wrapContent
@@ -141,8 +140,9 @@ class CustomThemeActivity : AppCompatActivity() {
         createTextView()
     }
     private val brightnessSeekBar by lazy {
-        seekBar {
-            max = 100
+        view(::Slider) {
+            valueTo = 100f
+            stepSize = 1f
         }
     }
 
@@ -244,7 +244,7 @@ class CustomThemeActivity : AppCompatActivity() {
             theme.name,
             background.croppedFilePath,
             background.srcFilePath,
-            brightnessSeekBar.progress,
+            brightnessSeekBar.value.toInt(),
             background.cropRect,
             background.cropRotation
         )
@@ -302,7 +302,7 @@ class CustomThemeActivity : AppCompatActivity() {
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         setContentView(ui)
         whenHasBackground { background ->
-            brightnessSeekBar.progress = background.brightness
+            brightnessSeekBar.value = background.brightness.coerceIn(0, 100).toFloat()
             variantSwitch.isChecked = !theme.isDark
             launcher = registerForActivityResult(CropContract()) {
                 when (it) {
@@ -337,15 +337,9 @@ class CustomThemeActivity : AppCompatActivity() {
             variantSwitch.setOnCheckedChangeListener { _, isChecked ->
                 setKeyVariant(background, darkKeys = isChecked)
             }
-            brightnessSeekBar.setOnSeekBarChangeListener(object :
-                SeekBar.OnSeekBarChangeListener {
-                override fun onStartTrackingTouch(bar: SeekBar) {}
-                override fun onStopTrackingTouch(bar: SeekBar) {}
-
-                override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
-                    if (fromUser) updateState()
-                }
-            })
+            brightnessSeekBar.addOnChangeListener { _, _, fromUser ->
+                if (fromUser) updateState()
+            }
         }
 
         if (newCreated) {
@@ -384,7 +378,7 @@ class CustomThemeActivity : AppCompatActivity() {
 
     @SuppressLint("SetTextI18n")
     private fun BackgroundStates.updateState() {
-        val progress = brightnessSeekBar.progress
+        val progress = brightnessSeekBar.value.toInt()
         brightnessValue.text = "$progress%"
         filteredDrawable.colorFilter = DarkenColorFilter(100 - progress)
         previewUi.setBackground(filteredDrawable)
@@ -426,7 +420,7 @@ class CustomThemeActivity : AppCompatActivity() {
                     whenHasBackground {
                         newTheme = theme.copy(
                             backgroundImage = it.copy(
-                                brightness = brightnessSeekBar.progress,
+                                brightness = brightnessSeekBar.value.toInt(),
                                 cropRect = cropRect,
                                 cropRotation = cropRotation
                             )

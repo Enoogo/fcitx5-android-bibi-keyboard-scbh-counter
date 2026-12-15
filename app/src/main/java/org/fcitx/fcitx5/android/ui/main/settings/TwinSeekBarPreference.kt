@@ -7,14 +7,13 @@ package org.fcitx.fcitx5.android.ui.main.settings
 import android.content.Context
 import android.util.AttributeSet
 import android.view.View
-import android.widget.SeekBar
 import android.widget.TextView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.edit
 import androidx.preference.DialogPreference
 import org.fcitx.fcitx5.android.R
-import org.fcitx.fcitx5.android.utils.setOnChangeListener
+import com.google.android.material.slider.Slider
 import splitties.dimensions.dp
 import splitties.resources.resolveThemeAttribute
 import splitties.views.dsl.constraintlayout.below
@@ -27,7 +26,6 @@ import splitties.views.dsl.constraintlayout.startOfParent
 import splitties.views.dsl.constraintlayout.topOfParent
 import splitties.views.dsl.core.add
 import splitties.views.dsl.core.horizontalMargin
-import splitties.views.dsl.core.seekBar
 import splitties.views.dsl.core.textView
 import splitties.views.dsl.core.verticalMargin
 import splitties.views.dsl.core.wrapContent
@@ -98,7 +96,7 @@ class TwinSeekBarPreference @JvmOverloads constructor(
         initialValue: Int,
         defaultValue: Int? = null,
         belowView: View? = null
-    ): SeekBar {
+    ): Slider {
         val textLabel = textView {
             text = label
             textAppearance = context.resolveThemeAttribute(android.R.attr.textAppearanceListItem)
@@ -107,11 +105,15 @@ class TwinSeekBarPreference @JvmOverloads constructor(
             text = textForValue(initialValue, defaultValue)
             textAppearance = context.resolveThemeAttribute(android.R.attr.textAppearanceListItem)
         }
-        val seekBar = seekBar {
-            max = progressForValue(this@TwinSeekBarPreference.max)
-            progress = progressForValue(initialValue)
-            setOnChangeListener {
-                valueLabel.text = textForValue(valueForProgress(it), defaultValue)
+        val seekBar = Slider(context).apply {
+            val steps = progressForValue(this@TwinSeekBarPreference.max)
+            valueTo = steps.coerceAtLeast(1).toFloat()
+            isEnabled = steps > 0
+            stepSize = 1f
+            labelBehavior = com.google.android.material.slider.LabelFormatter.LABEL_GONE
+            value = progressForValue(initialValue).toFloat().coerceIn(0f, valueTo)
+            addOnChangeListener { _, position, _ ->
+                valueLabel.text = textForValue(valueForProgress(position.toInt()), defaultValue)
             }
         }
         val textMargin = dp(24)
@@ -135,8 +137,8 @@ class TwinSeekBarPreference @JvmOverloads constructor(
 
     private fun showDialog() {
         var messageText: TextView? = null
-        val primarySeekBar: SeekBar
-        val secondarySeekBar: SeekBar
+        val primarySeekBar: Slider
+        val secondarySeekBar: Slider
         val dialogContent = context.constraintLayout {
             if (dialogMessage != null) {
                 messageText = textView { text = dialogMessage }
@@ -152,8 +154,8 @@ class TwinSeekBarPreference @JvmOverloads constructor(
             .setTitle(this@TwinSeekBarPreference.dialogTitle)
             .setView(dialogContent)
             .setPositiveButton(android.R.string.ok) { _, _ ->
-                val primary = valueForProgress(primarySeekBar.progress)
-                val secondary = valueForProgress(secondarySeekBar.progress)
+                val primary = valueForProgress(primarySeekBar.value.toInt())
+                val secondary = valueForProgress(secondarySeekBar.value.toInt())
                 setValue(primary, secondary)
             }
             .setNeutralButton(R.string.default_) { _, _ ->
