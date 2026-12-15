@@ -312,6 +312,7 @@ AndroidFrontend::AndroidFrontend(Instance *instance)
           icCache_(),
           eventHandlers_(),
           pagingMode_(0) {
+    instance_->inputContextManager().registerProperty(EditorLearning::name, &learningFactory_);
     eventHandlers_.emplace_back(instance_->watchEvent(
             EventType::InputContextInputMethodActivated,
             EventWatcherPhase::Default,
@@ -359,9 +360,15 @@ AndroidFrontend::AndroidFrontend(Instance *instance)
 
 void AndroidFrontend::keyEvent(const Key &key, bool isRelease, const int timestamp) {
     if (!activeIC_) return;
+    auto *pending = EditorLearning::get(activeIC_);
+    const bool down = !isRelease && !key.isModifier();
+    const bool backspace = key.check(FcitxKey_BackSpace);
+    if (pending && down && !backspace) pending->confirm();
     KeyEvent keyEvent(activeIC_, key, isRelease);
     activeIC_->keyEvent(keyEvent);
+    // Prediction dismissal and composition edits consume backspace.
     if (!keyEvent.accepted()) {
+        if (pending && down && backspace) pending->erase();
         auto sym = key.sym();
         keyEventCallback(sym, key.states(), Key::keySymToUnicode(sym), isRelease, timestamp);
     }
@@ -394,6 +401,7 @@ void AndroidFrontend::releaseInputContext(const int uid) {
 
 bool AndroidFrontend::selectCandidate(int idx) {
     if (!activeIC_) return false;
+    if (auto *pending = EditorLearning::get(activeIC_)) pending->confirm();
     if (pagingMode_) {
         return activeIC_->selectCandidatePaged(idx);
     } else {
@@ -423,6 +431,7 @@ bool AndroidFrontend::isInputPanelEmpty() {
 
 void AndroidFrontend::resetInputContext() {
     if (!activeIC_) return;
+    if (auto *pending = EditorLearning::get(activeIC_)) pending->confirm();
     activeIC_->reset();
 }
 
@@ -437,6 +446,7 @@ void AndroidFrontend::focusInputContext(bool focus) {
     if (focus) {
         activeIC_->focusIn();
     } else {
+        if (auto *pending = EditorLearning::get(activeIC_)) pending->confirm();
         activeIC_->focusOut();
     }
 }

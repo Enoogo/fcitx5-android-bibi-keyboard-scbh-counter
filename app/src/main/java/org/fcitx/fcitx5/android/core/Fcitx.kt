@@ -104,6 +104,9 @@ class Fcitx(private val context: Context) : FcitxAPI, FcitxLifecycleOwner {
 
     override suspend fun select(idx: Int): Boolean = withFcitxContext { selectCandidate(idx) }
     override suspend fun isEmpty(): Boolean = withFcitxContext { isInputPanelEmpty() }
+    override suspend fun editorChange(erased: Int) =
+        withFcitxContext { notifyEditorChange(erased) }
+
     override suspend fun reset() = withFcitxContext { resetInputContext() }
     override suspend fun moveCursor(position: Int) = withFcitxContext { repositionCursor(position) }
     override suspend fun availableIme() =
@@ -277,6 +280,9 @@ class Fcitx(private val context: Context) : FcitxAPI, FcitxLifecycleOwner {
 
         @JvmStatic
         external fun isInputPanelEmpty(): Boolean
+
+        @JvmStatic
+        external fun notifyEditorChange(erased: Int)
 
         @JvmStatic
         external fun resetInputContext()

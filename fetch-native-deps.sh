@@ -5,12 +5,12 @@
 # fcitx5-android-bibi-keyboard 锁定的 commit 用 tarball 拉取（比 git clone 稳，也快）。
 #
 # 用法：
-#   ./fetch-native-deps.sh                # 默认走 gh-proxy 加速
-#   PROXY= ./fetch-native-deps.sh         # 直连 GitHub
+#   ./fetch-native-deps.sh                # 默认直连 GitHub
+#   PROXY=https://your-proxy/ ./fetch-native-deps.sh  # 可选代理
 set -e
 
 ROOT=$(cd "$(dirname "$0")" && pwd)
-PROXY=${PROXY-https://gh-proxy.com/}
+PROXY=${PROXY-}
 
 fetch() {
     name=$1
@@ -41,4 +41,7 @@ fetch fcitx5-lua fcitx/fcitx5-lua \
 fetch kenlm kpu/kenlm \
     lib/libime/src/main/cpp/libime/src/libime/core/kenlm 4cb443e60b7bf2c0ddf3c745378f76cb59e254e5
 
+# Fail on patch drift.
+git -C "$ROOT" apply --directory=lib/libime/src/main/cpp/libime native/ime.patch
+git -C "$ROOT" apply --directory=lib/fcitx5-chinese-addons/src/main/cpp/fcitx5-chinese-addons native/addons.patch
 echo "原生依赖拉取完成。"

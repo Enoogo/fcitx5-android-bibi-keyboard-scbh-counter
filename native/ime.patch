@@ -1,0 +1,186 @@
+--- a/src/libime/pinyin/pinyincontext.h
++++ b/src/libime/pinyin/pinyincontext.h
+@@ -7,6 +7,7 @@
+ #define _FCITX_LIBIME_PINYIN_PINYINCONTEXT_H_
+ 
+ #include <cstddef>
++#include <functional>
+ #include <memory>
+ #include <span>
+ #include <string>
+@@ -123,6 +124,9 @@
+ 
+     /// Add the selected part to history if selected() == true.
+     void learn();
++    // Snapshot the selection before clear(). Run at most once, before the
++    // owning context goes away, on the input method thread.
++    std::function<void()> deferredLearn();
+ 
+     /// Return the position of last pinyin. E.g. 你h|ao, return the offset
+     /// before h.
+--- a/src/libime/table/tablecontext.h
++++ b/src/libime/table/tablecontext.h
+@@ -14,6 +14,7 @@
+ 
+ #include <cstddef>
+ #include <cstdint>
++#include <functional>
+ #include <memory>
+ #include <string>
+ #include <string_view>
+@@ -76,6 +77,9 @@
+ 
+     /// \brief Save the current selected text.
+     void learn();
++    // Snapshot the selection before clear(). Run at most once, before the
++    // owning context goes away, on the input method thread.
++    std::function<void()> deferredLearn(bool lastOnly);
+ 
+     /// \brief Save the last selected text.
+     void learnLast();
+--- a/src/libime/pinyin/pinyincontext.cpp
++++ b/src/libime/pinyin/pinyincontext.cpp
+@@ -325,7 +325,7 @@
+         });
+     }
+ 
+-    std::tuple<LearnWordResult, std::string> learnWord() {
++    std::tuple<LearnWordResult, std::string> learnWord(std::function<void()> &insert) {
+         std::string ss;
+         std::string pinyin;
+         if (selected_.empty()) {
+@@ -392,8 +392,10 @@
+             return {LearnWordResult::Ignored, ""};
+         }
+ 
+-        ime_->dict()->addWord(PinyinDictionary::UserDict, pinyin, ss,
+-                              hasCustom ? -1 : 0);
++        insert = [ime = ime_, pinyin, ss, hasCustom] {
++            ime->dict()->addWord(PinyinDictionary::UserDict, pinyin, ss,
++                                 hasCustom ? -1 : 0);
++        };
+ 
+         auto encodedPinyin = PinyinEncoder::encodeFullPinyinWithFlags(
+             pinyin, PinyinFuzzyFlag::VE_UE);
+@@ -1087,20 +1089,23 @@
+ }
+ 
+ void PinyinContext::learn() {
+-    FCITX_D();
+-    if (!selected()) {
+-        return;
+-    }
++    if (auto apply = deferredLearn()) apply();
++}
++
++std::function<void()> PinyinContext::deferredLearn() {
++    FCITX_D();
++    if (!selected()) return {};
++    std::function<void()> insert;
+ 
+     std::vector<HistoryBigram::WordWithCode> newSentence;
+-    if (auto [result, encodedWordPinyin] = d->learnWord();
++    if (auto [result, encodedWordPinyin] = d->learnWord(insert);
+         result != LearnWordResult::Ignored) {
+         // Do not insert custom to history for the first time.
+         if (result == LearnWordResult::Normal) {
+             // Create new sentence with the whole new learned word.
+             newSentence.push_back({sentence(), encodedWordPinyin});
+         } else {
+-            return;
++            return insert;
+         }
+     } else {
+         newSentence = selectedWordsWithPinyin();
+@@ -1110,12 +1115,15 @@
+             return word.second.empty();
+         })) {
+         // Don't add to history if there is any non-pinyin word.
+-        return;
+-    }
+-
+-    auto context = contextWordsWithPinyin();
+-    d->ime_->model()->history().addWithContext(contextWordsWithPinyin(),
+-                                               std::move(newSentence));
++        return insert;
++    }
++
++    return [ime = d->ime_, insert = std::move(insert),
++            context = contextWordsWithPinyin(),
++            words = std::move(newSentence)]() mutable {
++        if (insert) insert();
++        ime->model()->history().addWithContext(context, std::move(words));
++    };
+ }
+ 
+ void PinyinContext::setContextWords(
+--- a/src/libime/table/tablecontext.cpp
++++ b/src/libime/table/tablecontext.cpp
+@@ -262,6 +262,8 @@
+         return cancelled;
+     }
+ 
++    void learnSelection(const std::vector<std::vector<SelectedCode>> &segments);
++
+     bool learnWord(const std::vector<SelectedCode> &selection) {
+         if (selection.size() == 1) {
+             const auto &select = selection[0];
+@@ -739,21 +741,35 @@
+ 
+ void TableContext::learn() {
+     FCITX_D();
+-    if (!d->dict_.tableOptions().learning()) {
++    d->learnSelection(d->selected_);
++}
++
++std::function<void()> TableContext::deferredLearn(bool lastOnly) {
++    FCITX_D();
++    if (d->selected_.empty() || !d->dict_.tableOptions().learning()) return {};
++    auto first = lastOnly ? d->selected_.end() - 1 : d->selected_.begin();
++    return [d, segments = decltype(d->selected_)(first, d->selected_.end())] {
++        d->learnSelection(segments);
++    };
++}
++
++void TableContextPrivate::learnSelection(
++    const std::vector<std::vector<SelectedCode>> &segments) {
++    if (!dict_.tableOptions().learning()) {
+         return;
+     }
+ 
+-    if (d->selected_.empty()) {
++    if (segments.empty()) {
+         return;
+     }
+ 
+-    for (auto &s : d->selected_) {
+-        if (!d->learnWord(s)) {
++    for (auto &s : segments) {
++        if (!learnWord(s)) {
+             return;
+         }
+     }
+     std::vector<libime::HistoryBigram::WordWithCode> newSentence;
+-    for (auto &s : d->selected_) {
++    for (auto &s : segments) {
+         if (s.empty()) {
+             continue;
+         }
+@@ -770,7 +786,7 @@
+             for (auto &item : s) {
+                 word += item.word_.word();
+             }
+-            if (!d->dict_.generate(word, code)) {
++            if (!dict_.generate(word, code)) {
+                 return;
+             }
+         }
+@@ -779,7 +795,7 @@
+         }
+     }
+     if (!newSentence.empty()) {
+-        d->model_.history().addWithCode(newSentence);
++        model_.history().addWithCode(newSentence);
+     }
+ }
+ 

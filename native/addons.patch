@@ -1,0 +1,136 @@
+--- a/im/pinyin/pinyin.cpp
++++ b/im/pinyin/pinyin.cpp
+@@ -6,6 +6,7 @@
+  */
+ 
+ #include "pinyin.h"
++#include "editorlearning.h"
+ 
+ // Use relative path so we don't need import export target.
+ // We want to keep cloudpinyin logic but don't call it.
+@@ -437,7 +438,15 @@
+         auto sentence = context.sentence();
+         if (!inputContext->capabilityFlags().testAny(
+                 CapabilityFlag::PasswordOrSensitive)) {
+-            state->context_.learn();
++            if (auto *pending = EditorLearning::get(inputContext)) {
++                auto previous = context.contextWordsWithPinyin();
++                pending->begin(utf8::length(sentence), state->context_.deferredLearn(),
++                               [state, previous = std::move(previous)] {
++                    state->context_.setContextWordsWithPinyin(previous);
++                });
++            } else {
++                state->context_.learn();
++            }
+         }
+         inputContext->commitString(sentence);
+         inputContext->updatePreedit();
+@@ -2322,6 +2331,7 @@
+ void PinyinEngine::reset(const InputMethodEntry & /*entry*/,
+                          InputContextEvent &event) {
+     auto *inputContext = event.inputContext();
++    if (auto *pending = EditorLearning::get(inputContext)) pending->confirm();
+     doReset(inputContext);
+ }
+ 
+--- a/im/table/state.cpp
++++ b/im/table/state.cpp
+@@ -5,6 +5,7 @@
+  *
+  */
+ #include "state.h"
++#include "editorlearning.h"
+ #include "candidate.h"
+ #include "context.h"
+ #include "engine.h"
+@@ -56,6 +57,7 @@
+     if (!std::get<0>(dict)) {
+         return nullptr;
+     }
++    if (auto *pending = EditorLearning::get(ic_)) pending->confirm();
+     context_ = std::make_unique<TableContext>(
+         *std::get<0>(dict), *std::get<2>(dict), *std::get<1>(dict));
+     lastContext_ = entry->uniqueName();
+@@ -63,6 +65,7 @@
+ }
+ 
+ void TableState::release() {
++    if (auto *pending = EditorLearning::get(ic_)) pending->confirm();
+     reset();
+     lastContext_.clear();
+     context_.reset();
+@@ -107,6 +110,15 @@
+         return;
+     }
+ 
++    auto *pending = EditorLearning::get(ic_);
++    if (pending) {
++        pending->begin(length, {}, [this, buffer = autoPhraseBuffer_,
++                                    last = lastCommit_, segment = lastSegment_] {
++            autoPhraseBuffer_ = buffer;
++            lastCommit_ = last;
++            lastSegment_ = segment;
++        });
++    }
+     if (length == 1 || *context_->config().autoPhraseWithPhrase) {
+         // Single character is with code as hint
+         if (length == 1) {
+@@ -130,7 +142,13 @@
+         }
+         TABLE_DEBUG() << "learnAutoPhrase " << autoPhraseBuffer_ << " "
+                       << singleCharString << codeHints;
+-        context_->learnAutoPhrase(singleCharString, codeHints);
++        if (pending) {
++            pending->append([this, singleCharString, codeHints] {
++                context_->learnAutoPhrase(singleCharString, codeHints);
++            });
++        } else {
++            context_->learnAutoPhrase(singleCharString, codeHints);
++        }
+     } else {
+         autoPhraseBuffer_.clear();
+     }
+@@ -1263,7 +1281,11 @@
+     if (!ic_->capabilityFlags().testAny(CapabilityFlag::PasswordOrSensitive) &&
+         (!*context->config().commitAfterSelect ||
+          *context->config().useContextBasedOrder)) {
+-        context->learn();
++        if (auto *pending = EditorLearning::get(ic_)) {
++            pending->append(context->deferredLearn(false));
++        } else {
++            context->learn();
++        }
+     }
+     context->clear();
+ }
+@@ -1287,7 +1309,11 @@
+     if (!*config.useContextBasedOrder) {
+         if (!ic_->capabilityFlags().testAny(
+                 CapabilityFlag::PasswordOrSensitive)) {
+-            context->learnLast();
++            if (auto *pending = EditorLearning::get(ic_)) {
++                pending->append(context->deferredLearn(true));
++            } else {
++                context->learnLast();
++            }
+         }
+     }
+ }
+--- a/im/table/engine.cpp
++++ b/im/table/engine.cpp
+@@ -5,6 +5,7 @@
+  *
+  */
+ #include "engine.h"
++#include "editorlearning.h"
+ #include "config.h"
+ #include "context.h"
+ #include "ime.h"
+@@ -264,6 +265,7 @@
+         state->commitBuffer(true,
+                             event.type() == EventType::InputContextFocusOut);
+     }
++    if (auto *pending = EditorLearning::get(inputContext)) pending->confirm();
+     state->reset(&entry);
+ }
+ 

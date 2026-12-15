@@ -5,6 +5,8 @@ project(fcitx5-android VERSION ${VERSION_NAME})
 # For reproducible build
 add_link_options("LINKER:--hash-style=gnu,--build-id=none")
 
+include_directories("${CMAKE_CURRENT_SOURCE_DIR}/../../../../native")
+
 # prefab dependency
 find_package(fcitx5 REQUIRED CONFIG)
 get_target_property(FCITX5_CMAKE_MODULES fcitx5::cmake INTERFACE_INCLUDE_DIRECTORIES)

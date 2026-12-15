@@ -3,6 +3,7 @@
  * SPDX-FileCopyrightText: Copyright 2021-2024 Fcitx5 for Android Contributors
  */
 #include <jni.h>
+#include "editorlearning.h"
 
 #include <sys/stat.h>
 
@@ -121,6 +122,14 @@ public:
 
     bool isInputPanelEmpty() {
         return p_frontend->call<fcitx::IAndroidFrontend::isInputPanelEmpty>();
+    }
+
+    void editorChange(int erased) {
+        auto *ic = p_frontend->call<fcitx::IAndroidFrontend::activeInputContext>();
+        if (auto *pending = fcitx::EditorLearning::get(ic)) {
+            if (erased > 0) pending->erase(erased);
+            else pending->confirm();
+        }
     }
 
     void resetInputContext() {
@@ -805,6 +814,13 @@ JNIEXPORT jboolean JNICALL
 Java_org_fcitx_fcitx5_android_core_Fcitx_isInputPanelEmpty(JNIEnv *env, jclass clazz) {
     RETURN_VALUE_IF_NOT_RUNNING(true)
     return Fcitx::Instance().isInputPanelEmpty();
+}
+
+extern "C"
+JNIEXPORT void JNICALL
+Java_org_fcitx_fcitx5_android_core_Fcitx_notifyEditorChange(JNIEnv *, jclass, jint erased) {
+    RETURN_IF_NOT_RUNNING
+    Fcitx::Instance().editorChange(erased);
 }
 
 extern "C"

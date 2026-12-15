@@ -12,6 +12,7 @@
 
 #include "androidfrontend_public.h"
 #include "inputcontextcache.h"
+#include "editorlearning.h"
 
 namespace fcitx {
 
@@ -96,6 +97,7 @@ private:
     Instance *instance_;
     FocusGroup focusGroup_;
     AndroidInputContext *activeIC_;
+    SimpleInputContextPropertyFactory<EditorLearning> learningFactory_;
     InputContextCache icCache_;
     std::vector<std::unique_ptr<HandlerTableEntry<EventHandler>>> eventHandlers_;
     int pagingMode_;

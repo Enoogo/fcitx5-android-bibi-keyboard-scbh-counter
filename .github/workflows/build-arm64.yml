@@ -26,6 +26,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y extra-cmake-modules gettext pkg-config
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;36.1.0' 'ndk;28.0.13004108' 'cmake;3.31.6'
+      - name: Test learning decisions
+        run: g++ -std=c++17 -Wall -Wextra -Werror native/test_learning.cpp -o /tmp/test-learning && /tmp/test-learning
       - name: Fetch pinned sources
         run: PROXY= bash fetch-native-deps.sh
       - name: Assemble unsigned APK

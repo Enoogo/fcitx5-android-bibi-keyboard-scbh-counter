@@ -267,7 +267,7 @@ class FcitxInputMethodService : LifecycleInputMethodService() {
     private fun handleFcitxEvent(event: FcitxEvent<*>) {
         when (event) {
             is FcitxEvent.CommitStringEvent -> {
-                commitText(event.data.text, event.data.cursor)
+                commitText(event.data.text, event.data.cursor, fromEngine = true)
             }
             is FcitxEvent.KeyEvent -> event.data.let event@{
                 if (it.states.virtual) {
@@ -468,8 +468,10 @@ class FcitxInputMethodService : LifecycleInputMethodService() {
     fun commitText(
         text: String,
         cursor: Int = -1,
-        source: CommitSource = CommitSource.KEYBOARD
+        source: CommitSource = CommitSource.KEYBOARD,
+        fromEngine: Boolean = false
     ) {
+        if (!fromEngine && text.isNotEmpty()) postFcitxJob { editorChange() }
         if (textInputSink?.commit(text) == true) return
         val ic = currentInputConnection ?: return
         // 输入统计：只在文本真正上屏时计字数（剪贴板搜索等内部消费不计）
@@ -540,8 +542,11 @@ class FcitxInputMethodService : LifecycleInputMethodService() {
     fun deleteSelection() {
         val lastSelection = selection.latest
         if (lastSelection.isEmpty()) return
+        val erased = lastSelection.end - lastSelection.start
         selection.predict(lastSelection.start)
-        currentInputConnection?.commitText("", 1)
+        if (currentInputConnection?.commitText("", 1) == true) {
+            postFcitxJob { editorChange(erased) }
+        }
     }
 
     fun sendCombinationKeyEvents(
