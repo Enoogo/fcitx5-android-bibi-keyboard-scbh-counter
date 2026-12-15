@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, master, 'feature/**']
-    paths-ignore: ['**.md']
+    paths-ignore: ['**.md', 'app/src/androidTest/**', '.github/workflows/counter-test.yml']
 
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
           cache-read-only: false
       - name: Install build dependencies
         run: |
-          sudo apt-get update -qq
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
           sudo apt-get install -y extra-cmake-modules gettext pkg-config
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;36.1.0' 'ndk;28.0.13004108' 'cmake;3.31.6'
       - name: Test learning decisions
