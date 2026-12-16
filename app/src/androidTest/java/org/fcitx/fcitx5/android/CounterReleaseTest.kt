@@ -55,14 +55,16 @@ class CounterReleaseTest {
                     }
                     val history = snapshot("user.history")
                     val dictionary = snapshot("user.dict")
+                    // Use an unlikely pair for the new phrase: libime skips
+                    // dictionary insertion for pairs already in the bigram model.
                     choose("ceshi", "策士")
                     eraseWord()
                     assertArrayEquals(history, snapshot("user.history"))
-                    choose("ce'ni", "测", "你")
+                    choose("ce'ni", "厕", "腻")
                     eraseWord()
                     assertArrayEquals(dictionary, snapshot("user.dict"))
                     assertArrayEquals(history, snapshot("user.history"))
-                    choose("ce'ni", "测", "你")
+                    choose("ce'ni", "厕", "腻")
                     sendKey('a')
                     reset()
                     assertFalse(dictionary.contentEquals(snapshot("user.dict")))
