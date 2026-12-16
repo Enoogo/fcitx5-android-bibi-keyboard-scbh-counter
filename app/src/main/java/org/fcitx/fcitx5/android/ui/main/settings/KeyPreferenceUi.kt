@@ -16,7 +16,7 @@ import org.fcitx.fcitx5.android.core.KeySym
 import org.fcitx.fcitx5.android.input.FcitxInputMethodService
 import splitties.dimensions.dp
 import splitties.resources.drawable
-import splitties.resources.styledColor
+import org.fcitx.fcitx5.android.utils.themeColor
 import splitties.resources.styledColorSL
 import splitties.resources.styledDrawable
 import splitties.views.dsl.constraintlayout.above
@@ -72,7 +72,7 @@ class KeyPreferenceUi(override val ctx: Context) : Ui {
                 if (checked) com.google.android.material.R.attr.colorPrimaryContainer else com.google.android.material.R.attr.colorSurfaceContainer
             )
             setTextColor(
-                ctx.styledColor(
+                ctx.themeColor(
                     if (checked) com.google.android.material.R.attr.colorOnPrimaryContainer else com.google.android.material.R.attr.colorOnSurface
                 )
             )
@@ -112,7 +112,7 @@ class KeyPreferenceUi(override val ctx: Context) : Ui {
     private val clearButton = imageButton {
         background = styledDrawable(android.R.attr.actionBarItemBackground)
         imageDrawable = drawable(R.drawable.ic_baseline_delete_24)!!.apply {
-            setTint(styledColor(android.R.attr.colorControlNormal))
+            setTint(themeColor(android.R.attr.colorControlNormal))
         }
         setOnClickListener {
             setKey(Key.None)

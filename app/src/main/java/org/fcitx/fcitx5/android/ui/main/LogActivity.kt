@@ -28,7 +28,7 @@ import org.fcitx.fcitx5.android.utils.Logcat
 import org.fcitx.fcitx5.android.utils.iso8601UTCDateTime
 import org.fcitx.fcitx5.android.utils.item
 import org.fcitx.fcitx5.android.utils.toast
-import splitties.resources.styledColor
+import org.fcitx.fcitx5.android.utils.themeColor
 import splitties.views.topPadding
 
 class LogActivity : AppCompatActivity() {
@@ -95,7 +95,7 @@ class LogActivity : AppCompatActivity() {
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        val iconTint = styledColor(android.R.attr.colorControlNormal)
+        val iconTint = themeColor(android.R.attr.colorControlNormal)
         if (!fromCrash) {
             menu.item(R.string.clear, R.drawable.ic_baseline_delete_24, iconTint, true) {
                 logView.clear()

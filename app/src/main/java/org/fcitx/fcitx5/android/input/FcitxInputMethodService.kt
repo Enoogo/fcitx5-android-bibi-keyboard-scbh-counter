@@ -79,7 +79,7 @@ import org.fcitx.fcitx5.android.utils.styledFloat
 import org.fcitx.fcitx5.android.utils.withBatchEdit
 import splitties.bitflags.hasFlag
 import splitties.dimensions.dp
-import splitties.resources.styledColor
+import org.fcitx.fcitx5.android.utils.themeColor
 import timber.log.Timber
 import kotlin.math.max
 
@@ -621,7 +621,7 @@ class FcitxInputMethodService : LifecycleInputMethodService() {
         super.onWindowShown()
         asrkbClipboardSyncBridge.windowShown()
         try {
-            highlightColor = styledColor(android.R.attr.colorAccent).alpha(0.4f)
+            highlightColor = themeColor(android.R.attr.colorAccent).alpha(0.4f)
         } catch (_: Exception) {
             Timber.w("Device does not support android.R.attr.colorAccent which it should have.")
         }

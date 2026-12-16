@@ -35,7 +35,7 @@ import org.fcitx.fcitx5.android.utils.parcelable
 import org.fcitx.fcitx5.android.utils.subMenu
 import org.fcitx.fcitx5.android.utils.toast
 import splitties.dimensions.dp
-import splitties.resources.styledColor
+import org.fcitx.fcitx5.android.utils.themeColor
 import splitties.views.backgroundColor
 import splitties.views.dsl.constraintlayout.below
 import splitties.views.dsl.constraintlayout.bottomOfParent
@@ -150,9 +150,9 @@ class CropImageActivity : AppCompatActivity() {
 
     private fun setupRootView() {
         toolbar = view(::MaterialToolbar) {
-            backgroundColor = styledColor(com.google.android.material.R.attr.colorSurface)
+            backgroundColor = themeColor(com.google.android.material.R.attr.colorSurface)
             elevation = 0f
-            setNavigationIconTint(styledColor(com.google.android.material.R.attr.colorOnSurface))
+            setNavigationIconTint(themeColor(com.google.android.material.R.attr.colorOnSurface))
             setNavigationIcon(R.drawable.ic_baseline_arrow_back_24)
             setupToolbarMenu(menu)
         }
@@ -182,7 +182,7 @@ class CropImageActivity : AppCompatActivity() {
     }
 
     private fun setupToolbarMenu(menu: Menu) {
-        val iconTint = styledColor(android.R.attr.colorControlNormal)
+        val iconTint = themeColor(android.R.attr.colorControlNormal)
         menu.item(R.string.rotate, R.drawable.ic_baseline_rotate_right_24, iconTint, true) {
             cropView.rotateImage(90)
         }
@@ -206,7 +206,7 @@ class CropImageActivity : AppCompatActivity() {
                 snapRadius = 0f,
                 guidelines = CropImageView.Guidelines.ON_TOUCH,
                 showProgressBar = true,
-                progressBarColor = styledColor(android.R.attr.colorAccent),
+                progressBarColor = themeColor(android.R.attr.colorAccent),
                 // CropOverlayView
                 borderLineThickness = dp(1f),
                 borderCornerOffset = 0f,

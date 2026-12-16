@@ -50,7 +50,7 @@ import org.fcitx.fcitx5.android.utils.parcelable
 import splitties.dimensions.dp
 import splitties.resources.color
 import splitties.resources.resolveThemeAttribute
-import splitties.resources.styledColor
+import org.fcitx.fcitx5.android.utils.themeColor
 import splitties.resources.styledDrawable
 import splitties.views.backgroundColor
 import splitties.views.bottomPadding
@@ -104,7 +104,7 @@ class CustomThemeActivity : AppCompatActivity() {
 
     private val toolbar by lazy {
         view(::MaterialToolbar) {
-            backgroundColor = styledColor(com.google.android.material.R.attr.colorSurface)
+            backgroundColor = themeColor(com.google.android.material.R.attr.colorSurface)
             elevation = 0f
         }
     }
@@ -466,7 +466,7 @@ class CustomThemeActivity : AppCompatActivity() {
                 promptDelete()
             }
         }
-        val iconTint = styledColor(android.R.attr.colorControlNormal)
+        val iconTint = themeColor(android.R.attr.colorControlNormal)
         menu.item(R.string.save, R.drawable.ic_baseline_check_24, iconTint, true) {
             done()
         }

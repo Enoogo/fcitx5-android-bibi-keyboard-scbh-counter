@@ -15,7 +15,7 @@ import android.util.TypedValue
 import android.view.MotionEvent
 import android.view.View
 import com.google.android.material.R as MaterialR
-import splitties.resources.styledColor
+import org.fcitx.fcitx5.android.utils.themeColor
 import java.time.LocalDate
 import kotlin.math.abs
 import kotlin.math.max
@@ -70,9 +70,9 @@ class CounterChartView @JvmOverloads constructor(
     /** 拆分视图：键盘输入（绿）、语音输入（灰） */
     private val keyboardColor = Color.parseColor("#16A34A")
     private val voiceColor = Color.parseColor("#6B7280")
-    private val gridColor = context.styledColor(MaterialR.attr.colorOutlineVariant)
-    private val axisColor = context.styledColor(MaterialR.attr.colorOutline)
-    private val textColor = context.styledColor(MaterialR.attr.colorOnSurfaceVariant)
+    private val gridColor = context.themeColor(MaterialR.attr.colorOutlineVariant)
+    private val axisColor = context.themeColor(MaterialR.attr.colorOutline)
+    private val textColor = context.themeColor(MaterialR.attr.colorOnSurfaceVariant)
 
     // 周日 … 周六（半透明底色）
     private val weekdayColors = intArrayOf(
@@ -154,7 +154,7 @@ class CounterChartView @JvmOverloads constructor(
     }
     private val bandPaint = Paint()
     private val emptyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = context.styledColor(MaterialR.attr.colorOutline)
+        color = context.themeColor(MaterialR.attr.colorOutline)
         textSize = dp(12f)
         textAlign = Paint.Align.CENTER
     }
@@ -456,7 +456,7 @@ class CounterChartView @JvmOverloads constructor(
             smallTextPaint.textAlign = Paint.Align.CENTER
             val w = smallTextPaint.measureText(label)
             if (x - w / 2 < lastRight + dp(6f)) continue
-            smallTextPaint.color = if (isDayStart) context.styledColor(MaterialR.attr.colorOnSurface) else textColor
+            smallTextPaint.color = if (isDayStart) context.themeColor(MaterialR.attr.colorOnSurface) else textColor
             canvas.drawText(label, x, height - dp(8f), smallTextPaint)
             lastRight = x + w / 2
         }

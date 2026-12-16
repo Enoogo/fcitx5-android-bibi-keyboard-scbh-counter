@@ -27,11 +27,11 @@
          inputContext->updatePreedit();
 @@ -1847,6 +1856,9 @@
          candidateList->candidate(idx).select(inputContext);
++        // This key selected a word and will append punctuation. A plain
++        // BackSpace (U+0008) also reaches handlePunc, without a selection.
++        if (auto *pending = EditorLearning::get(inputContext)) pending->confirm();
      }
  
-+    // A punctuation key can both choose a word and append punctuation.
-+    if (auto *pending = EditorLearning::get(inputContext)) pending->confirm();
-+
      // We can't emit punctuation right now, since it's not yet fully selected.
      // There is an option to split the current input, however, it may not be
      // sane to do so based on the partial input and cursor location. E.g.
