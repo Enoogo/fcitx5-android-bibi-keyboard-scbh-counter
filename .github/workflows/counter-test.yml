@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['feature/**']
-    paths: ['app/src/androidTest/**', '.github/workflows/counter-test.yml']
+    paths: ['app/src/androidTest/**', 'app/src/main/java/**/input/BaseInputView.kt', 'native/**', '.github/workflows/counter-test.yml']
 
 permissions:
   contents: read

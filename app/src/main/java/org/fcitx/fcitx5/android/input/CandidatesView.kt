@@ -44,9 +44,15 @@ class CandidatesView(
     theme: Theme
 ) : BaseInputView(service, fcitx, theme) {
 
-    private val ctx = com.google.android.material.color.DynamicColors.wrapContextIfAvailable(
-        context.withTheme(R.style.Theme_InputViewTheme)
-    )
+    private val ctx = context.withTheme(R.style.Theme_InputViewTheme).apply {
+        // InputView's dependency graph requires the concrete ContextThemeWrapper.
+        if (com.google.android.material.color.DynamicColors.isDynamicColorAvailable()) {
+            this.theme.applyStyle(
+                com.google.android.material.R.style.ThemeOverlay_Material3_DynamicColors_DayNight,
+                true
+            )
+        }
+    }
 
     private val candidatesPrefs = AppPrefs.getInstance().candidates
     private val orientation by candidatesPrefs.orientation

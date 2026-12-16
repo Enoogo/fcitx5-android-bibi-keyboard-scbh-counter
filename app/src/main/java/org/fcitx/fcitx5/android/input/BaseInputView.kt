@@ -73,9 +73,15 @@ abstract class BaseInputView(
 
     private var candidateActionMenu: PopupMenu? = null
 
-    val themedContext = com.google.android.material.color.DynamicColors.wrapContextIfAvailable(
-        context.withTheme(R.style.Theme_InputViewTheme)
-    )
+    val themedContext = context.withTheme(R.style.Theme_InputViewTheme).apply {
+        // InputView's dependency graph requires the concrete ContextThemeWrapper.
+        if (com.google.android.material.color.DynamicColors.isDynamicColorAvailable()) {
+            this.theme.applyStyle(
+                com.google.android.material.R.style.ThemeOverlay_Material3_DynamicColors_DayNight,
+                true
+            )
+        }
+    }
 
     fun showCandidateActionMenu(idx: Int, text: String, view: View) {
         candidateActionMenu?.dismiss()
