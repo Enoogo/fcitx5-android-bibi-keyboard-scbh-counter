@@ -225,3 +225,11 @@ release 签名走环境变量：`SIGN_KEY_FILE`（或 `SIGN_KEY_BASE64`）+ 上�
 ## 7. 许可
 
 上游为 LGPL-2.1-or-later，本仓库改动沿用同一许可，新增文件保留 SPDX 头。
+
+## ⭐ Star History
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Enoogo/fcitx5-android-bibi-keyboard-scbh-counter/reposcope/assets/reposcope/star-history-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Enoogo/fcitx5-android-bibi-keyboard-scbh-counter/reposcope/assets/reposcope/star-history.svg" />
+  <img alt="Star History Chart" src="https://raw.githubusercontent.com/Enoogo/fcitx5-android-bibi-keyboard-scbh-counter/reposcope/assets/reposcope/star-history.svg" />
+</picture>
