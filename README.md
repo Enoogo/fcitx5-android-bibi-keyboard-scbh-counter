@@ -229,7 +229,7 @@ release 签名走环境变量：`SIGN_KEY_FILE`（或 `SIGN_KEY_BASE64`）+ 上�
 ## ⭐ Star History
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Enoogo/fcitx5-android-bibi-keyboard-scbh-counter/reposcope/assets/reposcope/star-history-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Enoogo/fcitx5-android-bibi-keyboard-scbh-counter/reposcope/assets/reposcope/star-history.svg" />
-  <img alt="Star History Chart" src="https://raw.githubusercontent.com/Enoogo/fcitx5-android-bibi-keyboard-scbh-counter/reposcope/assets/reposcope/star-history.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Enoogo/star-history/data/data/fcitx5-android-bibi-keyboard-scbh-counter/star-history-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Enoogo/star-history/data/data/fcitx5-android-bibi-keyboard-scbh-counter/star-history.svg" />
+  <img alt="Star History Chart" src="https://raw.githubusercontent.com/Enoogo/star-history/data/data/fcitx5-android-bibi-keyboard-scbh-counter/star-history.svg" />
 </picture>
